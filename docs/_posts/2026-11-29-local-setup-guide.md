@@ -147,7 +147,7 @@ export SECRET_KEY="임의의 긴 문자열"
 
 ![기쁘띠콘 로컬 실행 화면]({{ '/assets/images/local-run.png' | relative_url }})
 
-또한 로그인 후 기쁘띠콘의 상품 목록 화면이 정상적으로 표시되는 것을 확인할 수 있었다.
+또한 로그인한 뒤 상품 목록으로 이동하면 화면 상단에 로그인한 사용자 아이디와 로그아웃 버튼이 표시되는 것을 확인할 수 있었다.
 
 ![기쁘띠콘 로그인 완료 화면]({{ '/assets/images/login-result.png' | relative_url }})
 
