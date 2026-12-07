@@ -74,6 +74,7 @@ if (signupId && idCheckButton && idCheckMessage) {
 
   idCheckButton.addEventListener("click", async () => {
     const userId = signupId.value.trim();
+    signupId.value = userId;
     if (!/^[A-Za-z0-9]{4,20}$/.test(userId)) {
       showIdResult("아이디는 영문과 숫자로 4~20자까지 쓸 수 있어요.", false);
       signupId.focus();
