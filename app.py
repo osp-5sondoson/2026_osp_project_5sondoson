@@ -207,11 +207,12 @@ def special_context():
     category = request.args.get("category", "")
     if category not in CATEGORIES:
         category = ""
-    # 판매 중이고 유효기간이 지나지 않은 DB 상품 중에서 고른다 (유효기간 정보가 없는 상품도 포함)
+    # 판매 중이고 유효기간을 확인할 수 있으며 아직 만료되지 않은 상품만 추천한다.
     candidates = [
         i for i in load_items()
         if i["status"] == "selling"
-        and (i["dday"] is None or i["dday"] >= 0)
+        and i["dday"] is not None
+        and i["dday"] >= 0
         and i["price"] >= budget[2]
         and (budget[3] is None or i["price"] < budget[3])
         and (not category or i["category"] == category)
