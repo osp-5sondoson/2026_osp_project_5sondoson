@@ -49,17 +49,22 @@
             pattern="[A-Za-z0-9]{4,20}"
             title="영문과 숫자 4~20자"
             autocomplete="username"
+            aria-describedby="id-check-message"
             required
           >
 
           <button
             class="button button--outline signup-check-button"
             type="button"
+            id="id-check-button"
+            data-check-url="{{ url_for('check_id') }}"
           >
             중복 확인
           </button>
 
         </div>
+
+        <p id="id-check-message" class="signup-match-message" role="status" aria-live="polite"></p>
 
       </div>
 

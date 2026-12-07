@@ -474,6 +474,24 @@ def signup():
     return render_template("signup.html")
 
 
+@app.route("/check_id")
+def check_id():
+    user_id = request.args.get("id", "").strip()
+    if not USER_ID_PATTERN.fullmatch(user_id):
+        return jsonify(message="아이디는 영문과 숫자로 4~20자까지 쓸 수 있어요."), 400
+    try:
+        available = DB.user_duplicate_check(user_id)
+    except Exception:
+        app.logger.exception("아이디 중복 확인 실패")
+        return jsonify(message="중복 확인을 하지 못했어요. 잠시 후 다시 시도해 주세요."), 503
+    response = jsonify(
+        available=available,
+        message="사용 가능한 아이디예요." if available else "이미 존재하는 아이디입니다.",
+    )
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 @app.route("/signup_post", methods=["POST"])
 def register_user():
     # 회원가입 폼 필드: id · pw · pw_confirm · email_id · email_domain · phone(선택)
