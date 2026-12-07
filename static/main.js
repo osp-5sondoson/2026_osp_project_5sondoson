@@ -54,6 +54,56 @@ document.querySelectorAll(".password-toggle").forEach((button) => {
    회원가입 비밀번호 일치 확인
    ========================================================= */
 
+const signupId = document.getElementById("id");
+const idCheckButton = document.getElementById("id-check-button");
+const idCheckMessage = document.getElementById("id-check-message");
+
+if (signupId && idCheckButton && idCheckMessage) {
+  let revision = 0;
+  function showIdResult(message, available) {
+    idCheckMessage.textContent = message;
+    idCheckMessage.classList.toggle("is-match", available);
+    idCheckMessage.classList.toggle("is-mismatch", !available);
+  }
+
+  signupId.addEventListener("input", () => {
+    revision += 1;
+    idCheckMessage.textContent = "";
+    idCheckMessage.classList.remove("is-match", "is-mismatch");
+  });
+
+  idCheckButton.addEventListener("click", async () => {
+    const userId = signupId.value.trim();
+    signupId.value = userId;
+    if (!/^[A-Za-z0-9]{4,20}$/.test(userId)) {
+      showIdResult("아이디는 영문과 숫자로 4~20자까지 쓸 수 있어요.", false);
+      signupId.focus();
+      return;
+    }
+    const requestRevision = revision;
+    idCheckButton.disabled = true;
+    idCheckButton.textContent = "확인 중…";
+    idCheckMessage.textContent = "";
+    try {
+      const response = await fetch(
+        `${idCheckButton.dataset.checkUrl}?id=${encodeURIComponent(userId)}`,
+        { cache: "no-store" }
+      );
+      const result = await response.json();
+      if (requestRevision === revision) {
+        showIdResult(result.message, response.ok && result.available === true);
+      }
+    } catch (error) {
+      if (requestRevision === revision) {
+        showIdResult("중복 확인을 하지 못했어요. 잠시 후 다시 시도해 주세요.", false);
+      }
+    } finally {
+      idCheckButton.disabled = false;
+      idCheckButton.textContent = "중복 확인";
+    }
+  });
+}
+
 const signupPassword = document.getElementById("pw");
 const signupPasswordConfirm = document.getElementById("pw_confirm");
 const passwordMatchMessage = document.getElementById("pw-match-message");
